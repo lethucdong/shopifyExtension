@@ -1,26 +1,158 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --soft-bg: #eaeff5;
+  --soft-surface: #eef2f7;
+  --soft-surface-elevated: #f3f6fa;
+  --soft-inset-bg: #e2e8f0;
+  --soft-fg: #1e293b;
+  --soft-fg-muted: #64748b;
+  --soft-fg-subtle: #94a3b8;
+  --soft-border: rgba(255, 255, 255, 0.72);
+  --soft-border-subtle: rgba(148, 163, 184, 0.22);
+  --soft-shadow-out: 8px 8px 18px #ced6e2, -8px -8px 18px #ffffff;
+  --soft-shadow-out-sm: 4px 4px 10px #cfd7e3, -4px -4px 10px #ffffff;
+  --soft-shadow-in: inset 4px 4px 9px #cdd5e1, inset -4px -4px 9px #ffffff;
+  --soft-shadow-in-sm: inset 2px 2px 5px #cdd5e1, inset -2px -2px 5px #ffffff;
+  --soft-accent: #10b981;
+  --soft-accent-strong: #059669;
+  --soft-accent-glow: 0 8px 20px -4px rgba(16, 185, 129, 0.35);
+  --soft-indigo: #6366f1;
+}
+
+.dark {
+  --soft-bg: #1c2028;
+  --soft-surface: #212630;
+  --soft-surface-elevated: #262c38;
+  --soft-inset-bg: #171a21;
+  --soft-fg: #f1f5f9;
+  --soft-fg-muted: #94a3b8;
+  --soft-fg-subtle: #64748b;
+  --soft-border: rgba(255, 255, 255, 0.06);
+  --soft-border-subtle: rgba(255, 255, 255, 0.08);
+  --soft-shadow-out: 8px 8px 18px #12151b, -6px -6px 16px #2a303d;
+  --soft-shadow-out-sm: 4px 4px 10px #12151b, -4px -4px 10px #2a303d;
+  --soft-shadow-in: inset 4px 4px 9px #12151b, inset -4px -4px 9px #292f3c;
+  --soft-shadow-in-sm: inset 2px 2px 5px #12151b, inset -2px -2px 5px #292f3c;
+  --soft-accent: #34d399;
+  --soft-accent-strong: #10b981;
+  --soft-accent-glow: 0 8px 22px -4px rgba(52, 211, 153, 0.25);
+  --soft-indigo: #818cf8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--soft-bg);
+  color: var(--soft-fg);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Soft UI Extruded Card */
+.soft-card {
+  background-color: var(--soft-surface);
+  border: 1px solid var(--soft-border);
+  box-shadow: var(--soft-shadow-out);
+  border-radius: 22px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+}
+
+.soft-card-sm {
+  background-color: var(--soft-surface);
+  border: 1px solid var(--soft-border);
+  box-shadow: var(--soft-shadow-out-sm);
+  border-radius: 16px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+}
+
+/* Soft UI Pressed / Inset Well */
+.soft-inset {
+  background-color: var(--soft-inset-bg);
+  border: 1px solid var(--soft-border-subtle);
+  box-shadow: var(--soft-shadow-in);
+  border-radius: 16px;
+}
+
+.soft-inset-sm {
+  background-color: var(--soft-inset-bg);
+  border: 1px solid var(--soft-border-subtle);
+  box-shadow: var(--soft-shadow-in-sm);
+  border-radius: 12px;
+}
+
+/* Soft UI Tactile Button */
+.soft-btn {
+  background-color: var(--soft-surface-elevated);
+  border: 1px solid var(--soft-border);
+  box-shadow: var(--soft-shadow-out-sm);
+  color: var(--soft-fg);
+  transition: all 0.16s ease;
+}
+
+.soft-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.02);
+}
+
+.soft-btn:active:not(:disabled),
+.soft-btn-active {
+  box-shadow: var(--soft-shadow-in-sm);
+  transform: translateY(0px);
+}
+
+.soft-btn-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: var(--soft-accent-glow), 4px 4px 10px rgba(0, 0, 0, 0.12);
+  transition: all 0.16s ease;
+}
+
+.soft-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.soft-btn-primary:active:not(:disabled) {
+  transform: translateY(0px);
+  box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.soft-btn-indigo {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 18px -4px rgba(99, 102, 241, 0.35);
+  transition: all 0.16s ease;
+}
+
+.soft-btn-indigo:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* Soft Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
 }
